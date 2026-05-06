@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizky Ramadhani | Junior Fullstack Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg2: #111111;
+            --bg3: #181818;
+            --surface: #1c1c1c;
+            --surface2: #222222;
+            --border: rgba(255,255,255,0.07);
+            --border-accent: rgba(255, 80, 30, 0.3);
+            --text: #f0ece4;
+            --text2: #a09890;
+            --text3: #6a6460;
+            --red: #e8302a;
+            --orange: #f06020;
+            --yellow: #f5a623;
+            --red-glow: rgba(232, 48, 42, 0.15);
+            --orange-glow: rgba(240, 96, 32, 0.12);
+            --gradient: linear-gradient(135deg, #e8302a, #f06020, #f5a623);
+            --gradient-subtle: linear-gradient(135deg, rgba(232,48,42,0.15), rgba(245,166,35,0.08));
+            --nav-w: 260px;
+            --header-h: 64px;
+        }
+
+        [data-theme="light"] {
+            --bg: #fafaf8;
+            --bg2: #f2f0ec;
+            --bg3: #e8e4de;
+            --surface: #ffffff;
+            --surface2: #f5f2ee;
+            --border: rgba(0,0,0,0.08);
+            --border-accent: rgba(232,48,42,0.25);
+            --text: #1a1614;
+            --text2: #5a5250;
+            --text3: #9a9290;
+            --red-glow: rgba(232, 48, 42, 0.08);
+            --orange-glow: rgba(240, 96, 32, 0.06);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { font-size: 16px; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            height: 100vh;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* ── LAYOUT ── */
+        .layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ── SIDEBAR NAV ── */
+        .sidebar {
+            width: var(--nav-w);
+            height: 100vh;
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 100;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        /* decorative sidebar lines */
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--orange), var(--red), transparent);
+            opacity: 0.5;
+        }
+
+        .sidebar-logo {
+            padding: 2rem 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .logo-role {
+            font-size: 0.7rem;
+            color: var(--text3);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1.5rem 0;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.25s ease, background 0.25s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 3px; height: 100%;
+            background: var(--gradient);
+            transform: scaleY(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-link .nav-icon {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            background: var(--surface);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text);
+            background: rgba(240, 96, 32, 0.06);
+        }
+
+        .nav-link:hover .nav-icon,
+        .nav-link.active .nav-icon {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-link.active {
+            color: var(--orange);
+        }
+
+        /* ornament line divider in sidebar */
+        .nav-divider {
+            height: 1px;
+            margin: 0.75rem 1.5rem;
+            background: linear-gradient(to right, transparent, var(--border-accent), transparent);
+        }
+
+        .sidebar-bottom {
+            padding: 1rem 1.5rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .theme-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.875rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text2);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'DM Sans', sans-serif;
+            width: 100%;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Pages container */
+        .pages-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            padding: 3rem;
+            display: none;
+            opacity: 0;
+            transform: translateX(40px);
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-accent) transparent;
+        }
+
+        .page::-webkit-scrollbar { width: 4px; }
+        .page::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 2px; }
+
+        .page.active {
+            display: block;
+            animation: pageIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .page.leaving {
+            animation: pageOut 0.3s ease forwards;
+        }
+
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateX(40px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: translateX(0); }
+            to   { opacity: 0; transform: translateX(-30px); }
+        }
+
+        /* ── TOP HEADER BAR ── */
+        .topbar {
+            height: var(--header-h);
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: none; /* hidden, sidebar handles nav */
+        }
+
+        /* ── ORNAMENT LINES ── */
+        .ornament-h {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ornament-h .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--border-accent), transparent);
+        }
+
+        .ornament-h .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--orange);
+            box-shadow: 0 0 8px var(--orange-glow);
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--orange);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* ── HERO PAGE ── */
+        #page-home .hero-inner {
+            max-width: 760px;
+            padding-top: 2rem;
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border-accent);
+            border-radius: 4px;
+            padding: 0.35rem 0.875rem;
+            font-size: 0.75rem;
+            color: var(--orange);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.08em;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .hero-chip .blink {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        .hero-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .hero-name .line1 { color: var(--text); }
+        .hero-name .line2 {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text2);
+            line-height: 1.7;
+            max-width: 560px;
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        .stat-item {
+            border-left: 2px solid var(--border-accent);
+            padding-left: 1rem;
+        }
+
+        .stat-num {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text3);
+            letter-spacing: 0.05em;
+            margin-top: 0.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s 0.4s ease both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-family: 'DM Sans', sans-serif;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 48, 42, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-accent);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: rgba(240, 96, 32, 0.05);
+        }
+
+        /* tech floating tags */
+        .hero-tech-stack {
+            margin-top: 3rem;
+            animation: fadeUp 0.6s 0.5s ease both;
+        }
+
+        .tech-label {
+            font-size: 0.7rem;
+            color: var(--text3);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text2);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.2s;
+        }
+
+        .tech-tag:hover {
+            border-color: var(--border-accent);
+            color: var(--orange);
+        }
+
+        /* animated circuit lines bg ornament */
+        .hero-bg-ornament {
+            position: absolute;
+            right: -2rem; top: 2rem;
+            width: 300px; height: 400px;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── SECTION HEADER ── */
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--orange);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .section-desc {
+            font-size: 0.925rem;
+            color: var(--text2);
+            margin-top: 0.75rem;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* ── ABOUT PAGE ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text2);
+            font-size: 0.95rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p strong {
+            color: var(--text);
+        }
+
+        .about-highlight-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-highlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--gradient);
+        }
+
+        /* decorative corner ornament */
+        .about-highlight-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle at bottom right, rgba(240,96,32,0.08), transparent 70%);
+        }
+
+        .highlight-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .highlight-row:last-child { border-bottom: none; }
+
+        .hl-icon {
+            width: 38px; height: 38px;
+            border-radius: 8px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .hl-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .hl-desc {
+            font-size: 0.78rem;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+
+        /* ── EXPERIENCE / PORTFOLIO ── */
+        .exp-header-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-header-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--gradient);
+        }
+
+        .exp-company {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .exp-role {
+            font-size: 0.875rem;
+            color: var(--orange);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .exp-period {
+            font-size: 0.78rem;
+            color: var(--text3);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .exp-desc {
+            font-size: 0.9rem;
+            color: var(--text2);
+            margin-top: 0.75rem;
+            line-height: 1.6;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-subtle);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+
+        .project-card:hover::after { opacity: 1; }
+
+        .pc-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .pc-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .pc-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .pc-company {
+            font-size: 0.72rem;
+            color: var(--orange);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 0.2rem;
+        }
+
+        .pc-desc {
+            font-size: 0.85rem;
+            color: var(--text2);
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .pc-features {
+            list-style: none;
+            position: relative; z-index: 1;
+        }
+
+        .pc-features li {
+            font-size: 0.78rem;
+            color: var(--text3);
+            padding: 0.25rem 0;
+            padding-left: 1rem;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.5;
+        }
+
+        .pc-features li:last-child { border-bottom: none; }
+
+        .pc-features li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--orange);
+            font-size: 0.65rem;
+            top: 0.3rem;
+        }
+
+        .pc-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            position: relative; z-index: 1;
+        }
+
+        .stack-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.68rem;
+            color: var(--text3);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── SKILLS PAGE ── */
+        .skills-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover::before { transform: scaleX(1); }
+
+        .skill-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+        }
+
+        .sc-head {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sc-icon {
+            width: 40px; height: 40px;
+            border-radius: 9px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .sc-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .sc-items {
+            list-style: none;
+        }
+
+        .sc-items li {
+            font-size: 0.82rem;
+            color: var(--text2);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sc-items li:last-child { border-bottom: none; }
+
+        .sc-items li::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--orange);
+            flex-shrink: 0;
+        }
+
+        /* ── EDUCATION PAGE ── */
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 640px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        /* decorative grid lines */
+        .edu-card::after {
+            content: '';
+            position: absolute;
+            top: 3px; right: 0;
+            width: 120px; height: 120px;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.5;
+        }
+
+        .edu-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .edu-school {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-major {
+            font-size: 0.9rem;
+            color: var(--orange);
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+        }
+
+        .edu-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .edu-meta-item {
+            font-size: 0.8rem;
+            color: var(--text2);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .edu-meta-item i { color: var(--orange); }
+
+        .edu-desc {
+            font-size: 0.875rem;
+            color: var(--text2);
+            line-height: 1.7;
+        }
+
+        /* ── MOBILE TOGGLE ── */
+        .mobile-nav-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem; left: 1rem;
+            z-index: 200;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            width: 40px; height: 40px;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        /* ── ION-ICON SIZING ── */
+        ion-icon {
+            font-size: 1.1rem;
+            --ionicon-stroke-width: 40px;
+            display: block;
+            width: 1em;
+            height: 1em;
+        }
+
+        /* Force proper size in every icon container */
+        .pc-icon ion-icon,
+        .sc-icon ion-icon,
+        .hl-icon ion-icon,
+        .edu-icon ion-icon {
+            font-size: 1.3rem;
+            width: 1.3rem;
+            height: 1.3rem;
+        }
+
+        .nav-icon ion-icon {
+            font-size: 1rem;
+            width: 1rem;
+            height: 1rem;
+        }
+
+        /* Fallback: ensure containers show content even if ion-icon slow */
+        .nav-icon, .pc-icon, .sc-icon, .hl-icon, .edu-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── EXTRA ANIMATIONS ── */
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px; height: 2px;
+            border-radius: 50%;
+            background: var(--orange);
+            opacity: 0;
+            animation: floatUp var(--dur, 6s) var(--delay, 0s) ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0%   { opacity: 0; transform: translateY(0) scale(0); }
+            10%  { opacity: 0.6; transform: scale(1); }
+            90%  { opacity: 0.2; }
+            100% { opacity: 0; transform: translateY(-300px) translateX(var(--dx, 20px)) scale(0.5); }
+        }
+
+        /* Shimmer sweep on card hover */
+        .project-card .shimmer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
+            background-size: 200% 100%;
+            background-position: -200% 0;
+            transition: background-position 0s;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .project-card:hover .shimmer {
+            background-position: 200% 0;
+            transition: background-position 0.6s ease;
+        }
+
+        /* Glowing dot pulse on hero chip */
+        @keyframes pulseRing {
+            0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70%  { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        .hero-chip .blink {
+            animation: blink 1.5s infinite, pulseRing 2s infinite;
+        }
+
+        /* Typing cursor on hero subtitle */
+        .typing-cursor::after {
+            content: '|';
+            animation: cursorBlink 1s step-end infinite;
+            color: var(--orange);
+            margin-left: 1px;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0; }
+        }
+
+        /* Skill card number counter badge */
+        .sc-count {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text3);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 0.1rem 0.4rem;
+        }
+
+        /* Animated gradient border on active nav */
+        @keyframes borderFlow {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .nav-link.active::before {
+            background: linear-gradient(to bottom, #e8302a, #f06020, #f5a623, #f06020, #e8302a);
+            background-size: 100% 300%;
+            animation: borderFlow 2s linear infinite;
+        }
+
+        /* Page enter with subtle scale */
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateX(40px) scale(0.98); }
+            to   { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        /* Staggered card reveal on page enter */
+        .project-card, .skill-card {
+            animation: cardReveal 0.5s ease both;
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .projects-grid .project-card:nth-child(1) { animation-delay: 0.05s; }
+        .projects-grid .project-card:nth-child(2) { animation-delay: 0.1s; }
+        .projects-grid .project-card:nth-child(3) { animation-delay: 0.15s; }
+        .projects-grid .project-card:nth-child(4) { animation-delay: 0.2s; }
+        .projects-grid .project-card:nth-child(5) { animation-delay: 0.25s; }
+        .projects-grid .project-card:nth-child(6) { animation-delay: 0.3s; }
+        .skills-layout .skill-card:nth-child(1) { animation-delay: 0.05s; }
+        .skills-layout .skill-card:nth-child(2) { animation-delay: 0.1s; }
+        .skills-layout .skill-card:nth-child(3) { animation-delay: 0.15s; }
+        .skills-layout .skill-card:nth-child(4) { animation-delay: 0.2s; }
+        .skills-layout .skill-card:nth-child(5) { animation-delay: 0.25s; }
+        .skills-layout .skill-card:nth-child(6) { animation-delay: 0.3s; }
+
+        /* Glow pulse on stat numbers */
+        .stat-num {
+            animation: statGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes statGlow {
+            from { filter: brightness(1); }
+            to   { filter: brightness(1.3) drop-shadow(0 0 6px rgba(240,96,32,0.4)); }
+        }
+
+        /* Rotating border gradient on edu card icon */
+        .edu-icon {
+            position: relative;
+        }
+
+        .edu-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            background: conic-gradient(from 0deg, #e8302a, #f06020, #f5a623, #e8302a);
+            z-index: -1;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sidebar logo animated underline */
+        .logo-name {
+            position: relative;
+        }
+
+        .logo-name::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            height: 1px;
+            width: 0;
+            background: var(--gradient);
+            animation: logoLine 1.5s 0.5s ease forwards;
+        }
+
+        @keyframes logoLine {
+            to { width: 100%; }
+        }
+
+        /* Tag hover lift */
+        .tech-tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .stack-tag:hover {
+            border-color: var(--border-accent);
+            color: var(--orange);
+        }
+
+        /* Nav icon bounce on active */
+        .nav-link.active .nav-icon {
+            animation: iconBounce 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+
+        @keyframes iconBounce {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(0.85); }
+            70%  { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Horizontal scan line on sidebar */
+        .sidebar-scan {
+            position: absolute;
+            left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(240,96,32,0.25), transparent);
+            top: 0;
+            animation: sidebarScan 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sidebarScan {
+            0%   { top: 0; opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* About highlight card hover */
+        .about-highlight-card:hover {
+            border-color: var(--border-accent);
+            box-shadow: 0 0 24px rgba(240,96,32,0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Feature list item slide-in micro */
+        .pc-features li {
+            transition: color 0.2s, padding-left 0.2s;
+        }
+
+        .project-card:hover .pc-features li {
+            padding-left: 1.25rem;
+        }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+        /* ── ANIMATED SVG CIRCUIT ── */
+        .circuit-svg {
+            position: absolute;
+            right: 2rem; top: 3rem;
+            width: 280px; height: 320px;
+            opacity: 0.045;
+            pointer-events: none;
+        }
+
+        [data-theme="light"] .circuit-svg { opacity: 0.06; }
+
+        .circuit-path {
+            stroke: var(--orange);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: drawCircuit 3s ease forwards 0.5s;
+        }
+
+        @keyframes drawCircuit {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -100%;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open { left: 0; }
+
+            .mobile-nav-toggle { display: flex; }
+
+            .page { padding: 4rem 1.25rem 2rem; }
+
+            .projects-grid { grid-template-columns: 1fr; }
+
+            .hero-stats { flex-wrap: wrap; gap: 1rem; }
+
+            .hero-name { font-size: 2.75rem; }
+        }
+
+        /* ── ORNAMENT corner decorative ── */
+        .corner-ornament {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 48px; height: 48px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .corner-ornament svg {
+            width: 100%; height: 100%;
+        }
+
+        /* page loading line */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            background: var(--gradient);
+            width: 0;
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* inline info badge */
+        .badge {
+            display: inline-block;
+            background: var(--surface2);
+            border: 1px solid var(--border-accent);
+            border-radius: 3px;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.68rem;
+            color: var(--orange);
+            font-family: 'JetBrains Mono', monospace;
+            vertical-align: middle;
+            margin-left: 0.25rem;
+        }
+
+        /* animated scan line (subtle) */
+        @keyframes scanLine {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .scan-line {
+            position: fixed;
+            left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(240,96,32,0.04), transparent);
+            animation: scanLine 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="scan-line"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<button class="mobile-nav-toggle" id="mobileToggle">
+    <i class="fas fa-bars"></i>
+</button>
+
+<div class="layout">
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-name">Rizky Ramadhani</div>
+            <div class="logo-role">Fullstack Developer</div>
+        </div>
+        <div class="sidebar-scan"></div>
+
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item">
+                <a class="nav-link active" data-page="home">
+                    <span class="nav-icon"><i class="fas fa-terminal"></i></span>
+                    Beranda
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-page="about">
+                    <span class="nav-icon"><i class="far fa-user-circle"></i></span>
+                    Tentang Saya
+                </a>
+            </li>
+            <div class="nav-divider"></div>
+            <li class="nav-item">
+                <a class="nav-link" data-page="experience">
+                    <span class="nav-icon"><i class="fas fa-code"></i></span>
+                    Portofolio
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-page="skills">
+                    <span class="nav-icon"><i class="fas fa-layer-group"></i></span>
+                    Keterampilan
+                </a>
+            </li>
+            <div class="nav-divider"></div>
+            <li class="nav-item">
+                <a class="nav-link" data-page="education">
+                    <span class="nav-icon"><i class="fas fa-graduation-cap"></i></span>
+                    Pendidikan
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <button class="theme-btn" id="themeBtn">
+                <i class="fas fa-moon" id="themeIcon"></i>
+                <span id="themeLabel">Light Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+        <div class="pages-wrapper">
+
+            <!-- ══ HOME PAGE ══ -->
+            <div class="page active" id="page-home">
+                <!-- Floating particles -->
+                <div class="particles" id="particles"></div>
+
+                <!-- Decorative SVG Circuit -->
+                <svg class="circuit-svg" viewBox="0 0 280 320">
+                    <path class="circuit-path" d="M20,20 h60 v30 h40 v-30 h60 v80 h-20 v20 h-80 v30 h40 v20 h-40 v40 h60 v30 h-100 v-30 h20 v-40 h-40 v-60 h20 v-30 h-20 v-80 z"/>
+                    <path class="circuit-path" style="animation-delay:1s" d="M140,60 h60 v40 h20 v60 h-40 v20 h-40 v-40 h20 v-40 h-20 z"/>
+                    <circle cx="80" cy="50" r="4" fill="none" stroke="var(--orange)" stroke-width="1.5" opacity="0.8"/>
+                    <circle cx="160" cy="80" r="3" fill="none" stroke="var(--red)" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="200" cy="120" r="4" fill="none" stroke="var(--yellow)" stroke-width="1.5" opacity="0.7"/>
+                </svg>
+
+                <div class="hero-inner">
+                    <div class="hero-chip">
+                        <div class="blink"></div>
+                        Available for Hire · Malang, Jawa Timur
+                    </div>
+
+                    <h1 class="hero-name">
+                        <span class="line1">Rizky</span><br>
+                        <span class="line2">Ramadhani</span>
+                    </h1>
+
+                    <p class="hero-desc">
+                        Junior Fullstack Web Developer, siswa kelas 12 SMK jurusan PPLG. 
+                        Membangun sistem nyata — dari HRIS migrasi tenaga kerja, absensi, hingga inventaris. 
+                        Memanfaatkan AI untuk mempercepat produksi 70–75% lebih efisien.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-num">6+</div>
+                            <div class="stat-label">Bulan Magang</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">5+</div>
+                            <div class="stat-label">Sistem Produksi</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">3</div>
+                            <div class="stat-label">Platform (Web/Mobile)</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" data-page="experience" style="cursor:pointer">
+                            <i class="fas fa-briefcase"></i> Lihat Portofolio
+                        </a>
+                        <a href="mailto:rizkyr150907@gmail.com" class="btn btn-outline">
+                            <i class="fas fa-envelope"></i> rizkyr150907@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="hero-tech-stack">
+                        <div class="tech-label">Stack Utama</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Laravel</span>
+                            <span class="tech-tag">Livewire</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Android Studio</span>
+                            <span class="tech-tag">Kotlin</span>
+                            <span class="tech-tag">Flutter</span>
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Git/GitHub</span>
+                            <span class="tech-tag">NGrok</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ ABOUT PAGE ══ -->
+            <div class="page" id="page-about">
+                <div class="section-header">
+                    <div class="section-eyebrow">// Perkenalan</div>
+                    <h2 class="section-title">Tentang Saya</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            Saya <strong>Rizky Ramadhani</strong>, Junior Fullstack Web Developer di tahun terakhir SMK jurusan 
+                            <strong>Pengembangan Perangkat Lunak dan Gim (PPLG)</strong>. Saya membangun sistem yang benar-benar digunakan di dunia nyata — bukan sekedar proyek latihan.
+                        </p>
+                        <p>
+                            Selama magang 6 bulan, saya mengerjakan berbagai sistem produksi seperti HRIS untuk Pekerja Migran Indonesia, 
+                            sistem inventaris sarana prasarana lengkap, dan aplikasi absensi berbasis Android dengan QR Code. 
+                            Setiap sistem dibangun dengan <strong>keamanan ketat, validasi rapih, dan UX yang user-friendly</strong>.
+                        </p>
+                        <p>
+                            Saya mengintegrasikan AI dalam 70–75% workflow pengembangan untuk mempercepat produksi 
+                            dan meningkatkan konsistensi kode — bukan menggantikan kemampuan, tapi mengamplifikasinya.
+                        </p>
+                        <p>
+                            Selain web, saya juga mengerjakan proyek mobile menggunakan <strong>Android Studio (Kotlin)</strong> dan 
+                            <strong>Flutter</strong>, dengan koneksi API melalui NGrok sehingga tidak memerlukan USB atau jaringan lokal.
+                        </p>
+                    </div>
+
+                    <div class="about-highlight-card">
+                        <div class="highlight-row">
+                            <div class="hl-icon"><i class="fas fa-laptop-code"></i></div>
+                            <div>
+                                <div class="hl-title">Spesialisasi</div>
+                                <div class="hl-desc">Fullstack Web · Mobile (Android/Flutter/RN) · Database Design</div>
+                            </div>
+                        </div>
+                        <div class="highlight-row">
+                            <div class="hl-icon"><i class="fas fa-bolt"></i></div>
+                            <div>
+                                <div class="hl-title">AI-Assisted Dev</div>
+                                <div class="hl-desc">70–75% workflow dipercepat dengan AI — produksi lebih cepat, kualitas lebih konsisten</div>
+                            </div>
+                        </div>
+                        <div class="highlight-row">
+                            <div class="hl-icon"><i class="fas fa-shield-halved"></i></div>
+                            <div>
+                                <div class="hl-title">Security-First</div>
+                                <div class="hl-desc">Validasi ketat, autentikasi aman (email + HP), akses role-based</div>
+                            </div>
+                        </div>
+                        <div class="highlight-row">
+                            <div class="hl-icon"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <div class="hl-title">Lokasi</div>
+                                <div class="hl-desc">Malang, Jawa Timur · Lulus Mei 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ EXPERIENCE PAGE ══ -->
+            <div class="page" id="page-experience">
+                <div class="section-header">
+                    <div class="section-eyebrow">// Portofolio</div>
+                    <h2 class="section-title">Pengalaman & Proyek</h2>
+                    <p class="section-desc">Sistem produksi nyata yang dibangun selama magang dan proyek SMK.</p>
+                </div>
+
+                <!-- Internship Block -->
+                <div class="exp-header-card">
+                    <div class="exp-role">Fullstack Web Developer Intern</div>
+                    <div class="exp-company">PT Flamboyan Gemajasa × LPK Karya Insani Barokah</div>
+                    <div class="exp-period">6 Bulan · Magang PKL</div>
+                    <div class="exp-desc">Menyelesaikan beberapa sistem produksi yang sepenuhnya fungsional. Setiap proyek dikerjakan 1–1,5 bulan tergantung kompleksitas.</div>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- 1. HRIS PMI -->
+                    <div class="project-card">
+                        <div class="shimmer"></div>
+                        <div class="pc-head">
+                            <div class="pc-icon"><i class="fas fa-id-card"></i></div>
+                            <div>
+                                <div class="pc-title">Sistem HRIS PMI</div>
+                                <div class="pc-company">PT Flamboyan Gemajasa × LPK Karya Insani Barokah</div>
+                            </div>
+                        </div>
+                        <div class="pc-desc">
+                            Pengelolaan data Pekerja Migran Indonesia (PMI) untuk Jepang & Taiwan — mencakup data pribadi resmi, data keluarga untuk birokrasi, hingga status penerbangan.
+                        </div>
+                        <ul class="pc-features">
+                            <li>Data lengkap PMI: biodata, dokumen resmi, data keluarga (birokrasi)</li>
+                            <li>Sistem jadwal pelatihan & jadwal piket</li>
+                            <li>Penilaian pelatihan oleh user guru</li>
+                            <li>Pendokumentasian, laporan & cetak dokumen kepekerjaan</li>
+                            <li>Passport management & pencatatan status perjalanan/penerbangan</li>
+                            <li>Status kelayakan kerja</li>
+                        </ul>
+                        <div class="pc-stack">
+                            <span class="stack-tag">Laravel</span>
+                            <span class="stack-tag">Livewire</span>
+                            <span class="stack-tag">MySQL</span>
+                            <span class="stack-tag">Blade</span>
+                            <span class="stack-tag">PDF Export</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Inventaris Sarpras -->
+                    <div class="project-card">
+                        <div class="shimmer"></div>
+                        <div class="pc-head">
+                            <div class="pc-icon"><i class="fas fa-boxes"></i></div>
+                            <div>
+                                <div class="pc-title">Inventaris Sarana Prasarana</div>
+                                <div class="pc-company">PT Flamboyan Gemajasa</div>
+                            </div>
+                        </div>
+                        <div class="pc-desc">
+                            Sistem inventaris lengkap per unit — setiap barang punya riwayat tracking penuh dari pembelian, perawatan, perbaikan, hingga disposal.
+                        </div>
+                        <ul class="pc-features">
+                            <li>Track per unit: status, lokasi, kondisi, harga, kerusakan, perbaikan, perawatan</li>
+                            <li>Data disposal: rusak, dijual, lelang — lengkap dengan seri & tanggal</li>
+                            <li>Peminjam bisa perpanjang (perlu konfirmasi admin)</li>
+                            <li>Notifikasi tenggat pengembalian via email & no. HP</li>
+                            <li>Keamanan super ketat — validasi rapih, autentikasi email + HP</li>
+                            <li>Notifikasi konfirmasi peminjaman real-time</li>
+                        </ul>
+                        <div class="pc-stack">
+                            <span class="stack-tag">Laravel</span>
+                            <span class="stack-tag">MySQL</span>
+                            <span class="stack-tag">Livewire</span>
+                            <span class="stack-tag">Email/SMS Notif</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Absensi -->
+                    <div class="project-card">
+                        <div class="shimmer"></div>
+                        <div class="pc-head">
+                            <div class="pc-icon"><i class="fas fa-qrcode"></i></div>
+                            <div>
+                                <div class="pc-title">Absensi Kehadiran Mapel</div>
+                                <div class="pc-company">Proyek SMK · Android Studio</div>
+                            </div>
+                        </div>
+                        <div class="pc-desc">
+                            Aplikasi absensi Android real-time via QR Code dengan multi-role. Waka sekolah bisa memantau seluruh siswa langsung dari aplikasi.
+                        </div>
+                        <ul class="pc-features">
+                            <li>Status: hadir, sakit, izin, alpha, terlambat, izin pulang — real-time</li>
+                            <li>Bukti surat izin/dokter wajib untuk izin & sakit</li>
+                            <li>Absensi QR Code — cepat & akurat</li>
+                            <li>Multi-role: Waka (4 sub: humas, kesiswaan, sarpras, kurikulum), Guru, Wali Kelas, Siswa (pengurus/anggota)</li>
+                            <li>Pemantauan wakil kepala sekolah untuk seluruh siswa</li>
+                            <li>Koneksi online via NGrok — tanpa USB/jaringan lokal</li>
+                        </ul>
+                        <div class="pc-stack">
+                            <span class="stack-tag">Android Studio</span>
+                            <span class="stack-tag">Kotlin</span>
+                            <span class="stack-tag">Laravel API</span>
+                            <span class="stack-tag">NGrok</span>
+                            <span class="stack-tag">MySQL</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Inventori Elektronik -->
+                    <div class="project-card">
+                        <div class="shimmer"></div>
+                        <div class="pc-head">
+                            <div class="pc-icon"><i class="fas fa-microchip"></i></div>
+                            <div>
+                                <div class="pc-title">Inventori Elektronik</div>
+                                <div class="pc-company">PT Flamboyan Gemajasa</div>
+                            </div>
+                        </div>
+                        <div class="pc-desc">
+                            Pelacakan peralatan elektronik perusahaan termasuk tahun pembelian, kondisi, jadwal perawatan, dan pergerakan stok.
+                        </div>
+                        <div class="pc-stack">
+                            <span class="stack-tag">Laravel</span>
+                            <span class="stack-tag">MySQL</span>
+                            <span class="stack-tag">Blade</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. Inventori ATK -->
+                    <div class="project-card">
+                        <div class="shimmer"></div>
+                        <div class="pc-head">
+                            <div class="pc-icon"><i class="fas fa-pen-ruler"></i></div>
+                            <div>
+                                <div class="pc-title">Inventori ATK</div>
+                                <div class="pc-company">PT Flamboyan Gemajasa</div>
+                            </div>
+                        </div>
+                        <div class="pc-desc">
+                            Manajemen stok alat tulis kantor, log peminjaman, dan notifikasi otomatis saat stok menipis.
+                        </div>
+                        <div class="pc-stack">
+                            <span class="stack-tag">Laravel</span>
+                            <span class="stack-tag">Livewire</span>
+                            <span class="stack-tag">MySQL</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. Inventori Furniture -->
+                    <div class="project-card">
+                        <div class="shimmer"></div>
+                        <div class="pc-head">
+                            <div class="pc-icon"><i class="fas fa-couch"></i></div>
+                            <div>
+                                <div class="pc-title">Inventori Furniture</div>
+                                <div class="pc-company">Xionco</div>
+                            </div>
+                        </div>
+                        <div class="pc-desc">
+                            Pelacakan furnitur berbasis lokasi dengan denah interaktif, log penggunaan, dan peringatan perawatan.
+                        </div>
+                        <div class="pc-stack">
+                            <span class="stack-tag">Laravel</span>
+                            <span class="stack-tag">MySQL</span>
+                            <span class="stack-tag">Blade</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══ SKILLS PAGE ══ -->
+            <div class="page" id="page-skills">
+                <div class="section-header">
+                    <div class="section-eyebrow">// Kemampuan</div>
+                    <h2 class="section-title">Keterampilan Teknis</h2>
+                    <p class="section-desc">Teknologi dan tools yang saya gunakan untuk membangun aplikasi web & mobile modern.</p>
+                </div>
+
+                <div class="skills-layout">
+
+                    <div class="skill-card">
+                        <div class="sc-head">
+                            <div class="sc-icon"><i class="fas fa-server"></i></div>
+                            <div class="sc-title">Backend</div>
+                        </div>
+                        <ul class="sc-items">
+                            <li>Laravel (Breeze, Blade, Sanctum)</li>
+                            <li>Livewire</li>
+                            <li>REST API Development</li>
+                            <li>Node.js</li>
+                            <li>Database Migrations & Seeders</li>
+                            <li>Activity Logging</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="sc-head">
+                            <div class="sc-icon"><i class="fas fa-mobile-screen-button"></i></div>
+                            <div class="sc-title">Mobile Development</div>
+                        </div>
+                        <ul class="sc-items">
+                            <li>Android Studio</li>
+                            <li>Kotlin</li>
+                            <li>Flutter (Dart)</li>
+                            <li>React Native</li>
+                            <li>REST API Integration</li>
+                            <li>NGrok (online endpoint)</li>
+                            <li>QR Code Scanner</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="sc-head">
+                            <div class="sc-icon"><i class="fas fa-database"></i></div>
+                            <div class="sc-title">Database</div>
+                        </div>
+                        <ul class="sc-items">
+                            <li>MySQL / MariaDB</li>
+                            <li>MongoDB</li>
+                            <li>Relational Modeling</li>
+                            <li>Query Optimization</li>
+                            <li>Big Data Validation</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="sc-head">
+                            <div class="sc-icon"><i class="fas fa-code"></i></div>
+                            <div class="sc-title">Frontend & UI</div>
+                        </div>
+                        <ul class="sc-items">
+                            <li>HTML5, CSS3, JavaScript</li>
+                            <li>Blade Component System</li>
+                            <li>Responsive Design</li>
+                            <li>Tailwind CSS</li>
+                            <li>Bootstrap</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="sc-head">
+                            <div class="sc-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                            <div class="sc-title">Tools & DevOps</div>
+                        </div>
+                        <ul class="sc-items">
+                            <li>Git & GitHub</li>
+                            <li>Composer & NPM</li>
+                            <li>Postman (API Testing)</li>
+                            <li>VS Code</li>
+                            <li>Deployment (Hostinger)</li>
+                            <li>Figma (UI Prototyping)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="sc-head">
+                            <div class="sc-icon"><i class="fas fa-shield-halved"></i></div>
+                            <div class="sc-title">Best Practices</div>
+                        </div>
+                        <ul class="sc-items">
+                            <li>Clean Architecture</li>
+                            <li>Secure Validation (email + HP auth)</li>
+                            <li>Role-Based Access Control</li>
+                            <li>AI-Assisted Development</li>
+                            <li>Performance Optimization</li>
+                            <li>Document Generation (PDF, print)</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══ EDUCATION PAGE ══ -->
+            <div class="page" id="page-education">
+                <div class="section-header">
+                    <div class="section-eyebrow">// Latar Belakang</div>
+                    <h2 class="section-title">Pendidikan</h2>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-icon"><ion-icon name="school-outline"></ion-icon></div>
+                    <div class="edu-school">SMKN 2 Singosari</div>
+                    <div class="edu-major">Pengembangan Perangkat Lunak dan Gim (PPLG)</div>
+                    <div class="edu-meta">
+                        <div class="edu-meta-item"><ion-icon name="calendar-outline"></ion-icon> Kelas 12 · Lulus Mei 2026</div>
+                        <div class="edu-meta-item"><ion-icon name="location-outline"></ion-icon> Malang, Jawa Timur</div>
+                    </div>
+                    <div class="edu-desc">
+                        Fokus pada pengembangan perangkat lunak web dan aplikasi dengan kurikulum berbasis industri. 
+                        Memperdalam pemrograman web fullstack, pengembangan mobile, dan desain basis data relasional.
+                        Aktif mengerjakan proyek nyata selama masa sekolah, termasuk sistem absensi Android untuk lingkungan sekolah.
+                    </div>
+                </div>
+
+                <!-- Contact Footer -->
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+                    <div class="section-eyebrow" style="margin-bottom:1rem">// Kontak</div>
+                    <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                        <a href="mailto:rizkyr150907@gmail.com" style="display:flex;align-items:center;gap:0.75rem;color:var(--text2);text-decoration:none;font-size:0.875rem;transition:color 0.2s" 
+                           onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--text2)'">
+                            <ion-icon name="mail-outline" style="color:var(--orange);font-size:1rem"></ion-icon>
+                            rizkyr150907@gmail.com
+                        </a>
+                        <div style="display:flex;align-items:center;gap:0.75rem;color:var(--text2);font-size:0.875rem">
+                            <ion-icon name="location-outline" style="color:var(--orange);font-size:1rem"></ion-icon>
+                            Malang, Jawa Timur
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.75rem;color:var(--text2);font-size:0.875rem">
+                            <ion-icon name="briefcase-outline" style="color:var(--orange);font-size:1rem"></ion-icon>
+                            Lulus 2026 · Siap kerja
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end pages-wrapper -->
+    </main>
+</div>
+
+<!-- Decorative corner ornament -->
+<div class="corner-ornament">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 46 L2 10 L10 2 L46 2" stroke="url(#cg)" stroke-width="2"/>
+        <path d="M8 46 L8 14 L14 8 L46 8" stroke="url(#cg)" stroke-width="1" opacity="0.5"/>
+        <defs>
+            <linearGradient id="cg" x1="2" y1="46" x2="46" y2="2">
+                <stop offset="0%" stop-color="#e8302a"/>
+                <stop offset="50%" stop-color="#f06020"/>
+                <stop offset="100%" stop-color="#f5a623"/>
+            </linearGradient>
+        </defs>
+    </svg>
+</div>
+
+<script>
+    // ── NAVIGATION ──
+    const navLinks = document.querySelectorAll('.nav-link[data-page]');
+    const pages = document.querySelectorAll('.page');
+    const progressBar = document.getElementById('progressBar');
+
+    function navigateTo(pageId) {
+        const currentActive = document.querySelector('.page.active');
+        const target = document.getElementById('page-' + pageId);
+
+        if (!target || currentActive === target) return;
+
+        // Progress bar
+        progressBar.style.width = '60%';
+
+        // Animate out
+        currentActive.classList.add('leaving');
+        setTimeout(() => {
+            currentActive.classList.remove('active', 'leaving');
+            currentActive.style.display = 'none';
+            target.style.display = 'block';
+            target.scrollTop = 0;
+            requestAnimationFrame(() => {
+                target.classList.add('active');
+                progressBar.style.width = '100%';
+                setTimeout(() => { progressBar.style.width = '0'; }, 400);
+            });
+        }, 280);
+
+        // Update nav
+        navLinks.forEach(l => l.classList.remove('active'));
+        document.querySelectorAll(`.nav-link[data-page="${pageId}"]`).forEach(l => l.classList.add('active'));
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => navigateTo(link.dataset.page));
+    });
+
+    // CTA buttons that navigate
+    document.querySelectorAll('[data-page]:not(.nav-link)').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+    });
+
+    // ── THEME TOGGLE ──
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const html = document.documentElement;
+
+    function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+            themeIcon.className = 'fas fa-sun';
+            themeLabel.textContent = 'Light Mode';
+        } else {
+            themeIcon.className = 'fas fa-moon';
+            themeLabel.textContent = 'Dark Mode';
+        }
+        localStorage.setItem('rr-theme', theme);
+    }
+
+    themeBtn.addEventListener('click', () => {
+        const cur = html.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // Load saved theme
+    const saved = localStorage.getItem('rr-theme') || 'dark';
+    applyTheme(saved);
+
+    // ── MOBILE SIDEBAR ──
+    const mobileToggle = document.getElementById('mobileToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    mobileToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        mobileToggle.querySelector('i').className =
+            sidebar.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+    });
+
+    // Close sidebar when nav link clicked on mobile
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('open');
+                mobileToggle.querySelector('i').className = 'fas fa-bars';
+            }
+        });
+    });
+
+    // ── FLOATING PARTICLES ──
+    const particlesContainer = document.getElementById('particles');
+    if (particlesContainer) {
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.cssText = `
+                left: ${Math.random() * 100}%;
+                bottom: ${Math.random() * 30}%;
+                --dur: ${4 + Math.random() * 6}s;
+                --delay: ${Math.random() * 8}s;
+                --dx: ${(Math.random() - 0.5) * 60}px;
+                width: ${1 + Math.random() * 2}px;
+                height: ${1 + Math.random() * 2}px;
+                background: ${Math.random() > 0.5 ? 'var(--orange)' : Math.random() > 0.5 ? 'var(--red)' : 'var(--yellow)'};
+            `;
+            particlesContainer.appendChild(p);
+        }
+    }
+
+    // ── TYPING CURSOR on hero desc ──
+    const heroDesc = document.querySelector('.hero-desc');
+    if (heroDesc) heroDesc.classList.add('typing-cursor');
+</script>
+</body>
+</html>
